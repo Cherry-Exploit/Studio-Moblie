@@ -10,5 +10,4 @@ func tampilkan_games():
     print("Ambil daftar game dari: ", API)
 
 func _on_buat_place_baru_pressed():
-    $BuatPlaceBaru.text = "Diklik!"
-    print("Buat Place Baru diklik")
+    get_tree().change_scene_to_file("res://scenes/Editor.tscn")
