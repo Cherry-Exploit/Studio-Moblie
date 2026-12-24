@@ -58,6 +58,7 @@ func _ready():
 	buat_ui()
 	update_explorer()
 	beri_tahu("Studio siap bro")
+	pasang_foto_menu()
 
 func panggil_fungsi(nama):
 	if has_method(nama):
