@@ -1987,3 +1987,11 @@ func toggle_fitur():
 
 # ===== AKHIR BAGIAN 12 =====
 # ===== SELESAI, STUDIO HP INDONESIA =====
+func pasang_foto_menu():
+	var foto = TextureRect.new()
+	foto.texture = load("res://V4hatwybcarvwtbakyqbw5q5v5vq5vw5w.jpg")
+	foto.position = Vector2(590, 60)
+	foto.size = Vector2(100, 100)
+	foto.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	foto.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	menu_panel.add_child(foto)
