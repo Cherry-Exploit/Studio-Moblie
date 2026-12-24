@@ -1,8 +1,12 @@
 extends Control
 
+const API = "https://api.mobile-studio.example.com"
+
 func _ready():
-    var games = await API.get_my_games()
-    if games.is_empty():
-        await API.post("/v1/games/first-place")
-        games = await API.get_my_games()
-    tampilkan_games(games)
+    tampilkan_games()
+
+func tampilkan_games():
+    print("Ambil daftar game dari: ", API)
+
+func _on_buat_place_baru_pressed():
+    print("Buat Place Baru diklik")
