@@ -10,23 +10,25 @@ jobs:
       image: barichello/godot-ci:4.3
     steps:
       - uses: actions/checkout@v4
-      - name: Siapkan templates dan Java
+      - name: Siapkan templates, Java, keystore
         run: |
           mkdir -p ~/.local/share/godot/export_templates
           mv /root/.local/share/godot/export_templates/4.3.stable ~/.local/share/godot/export_templates/ 2>/dev/null || true
-          mkdir -p ~/.config/godot
+          mkdir -p ~/.config/godot ~/.android
           JAVA_PATH=$(dirname $(dirname $(readlink -f $(which java))))
           SDK_PATH=${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/lib/android-sdk}}
-          echo "Java: $JAVA_PATH"
-          echo "SDK: $SDK_PATH"
+          keytool -keyalg RSA -genkeypair -alias androiddebugkey -keypass android -keystore ~/.android/debug.keystore -storepass android -dname "CN=Android Debug,O=Android,C=US" -validity 9999 -deststoretype pkcs12
           cat > ~/.config/godot/editor_settings-4.3.tres <<EOF
           [gd_resource type="EditorSettings" format=3]
           [resource]
           export/android/java_sdk_path = "$JAVA_PATH"
           export/android/android_sdk_path = "$SDK_PATH"
+          export/android/debug_keystore = "$HOME/.android/debug.keystore"
+          export/android/debug_keystore_user = "androiddebugkey"
+          export/android/debug_keystore_pass = "android"
           EOF
       - name: Export APK
-        run: godot --headless --verbose --export-release "Android" MobileStudio.apk
+        run: godot --headless --verbose --export-debug "Android" MobileStudio.apk
       - name: Upload ke Release
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v1
