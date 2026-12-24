@@ -1,0 +1,19 @@
+name: Build APK Release
+on:
+  push:
+    tags: ['v*']
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Godot Android
+        uses: chickensoft-games/setup-godot@v1
+        with:
+          version: 4.3.0
+      - name: Export APK
+        run: godot --headless --export-release "Android" MobileStudio.apk
+      - name: Upload ke Release
+        uses: softprops/action-gh-release@v1
+        with:
+          files: MobileStudio.apk
